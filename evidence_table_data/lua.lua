@@ -80,7 +80,7 @@ function get_representative_words()
 			end
 		end
 	end
-	representative_words
+	return representative_words
 end
 
 function p.print_representative_words()
