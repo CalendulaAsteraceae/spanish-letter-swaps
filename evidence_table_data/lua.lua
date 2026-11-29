@@ -1,7 +1,9 @@
 local p = {}
 
 local word_filters = require("word_filters.lua")
-local ijy_corde_forms = require("ijy_corde_forms.lua")
+local corde_forms_lookup = {
+	["ijy"] = "ijy_corde_forms.lua"
+}
 
 local function remove_duplicates(array)
     if not array or type(array) ~= "table" then
@@ -57,10 +59,12 @@ local function word_data(class, data)
 	return nil
 end
 
-function get_representative_words()
+function get_representative_words(swap_class)
 	local representative_words = {}
-	for i, form in ipairs(ijy_corde_forms) do
-		for correspondencia, data in pairs(word_filters["ijy_word_patterns"]) do
+	local corde_forms = require(corde_forms_lookup[swap_class])
+
+	for i, form in ipairs(corde_forms) do
+		for correspondencia, data in pairs(word_filters[swap_class .. "_word_patterns"]) do
 			if string.match(form["Transcripción"], data["Pattern"]) then
 				local classes = data["Class"]
 				local merged_data = {
@@ -83,11 +87,11 @@ function get_representative_words()
 	return representative_words
 end
 
-function p.print_representative_words()
+function p.print_representative_words(swap_class)
 	local printable_table = {
 		"Clase  Letra  Correspondencia  Transcripción  Forma  –1200  1201–1250  1251–1300  1301–1350  1351–1400  1401–1450  1451–1500  1501–1550  1551–1600" -- hardcoded
 	}
-	for i, data in ipairs(get_representative_words()) do
+	for i, data in ipairs(get_representative_words(swap_class)) do
 		table.insert(
 			printable_table,
 			table.concat(
@@ -106,9 +110,9 @@ function p.print_representative_words()
 	return table.concat(printable_table, "\n")
 end
 
-function get_letter_frequencies()
+function get_letter_frequencies(swap_class)
 	local letter_frequency_tables = {}
-	for i, data in ipairs(representative_words) do
+	for i, data in ipairs(get_representative_words(swap_class)) do
 		local class = data["Clase"]
 		local letter = data["Letra"]
 		letter_frequency_tables[class] = letter_frequency_tables[class] or {}
@@ -130,11 +134,11 @@ function get_letter_frequencies()
 	return letter_frequencies
 end
 
-function p.print_letter_frequencies()
+function p.print_letter_frequencies(swap_class)
 	local printable_table = {
 		"Class  Letter  –1200  1201–1250  1251–1300  1301–1350  1351–1400  1401–1450  1451–1500  1501–1550  1551–1600" -- hardcoded
 	}
-	local letter_frequencies = get_letter_frequencies()
+	local letter_frequencies = get_letter_frequencies(swap_class)
 	for class, class_data in pairs(word_filters["class_labels"]) do
 		local class_letter_data = {}
 		for i, letter in ipairs(class_data["letters"]) do
