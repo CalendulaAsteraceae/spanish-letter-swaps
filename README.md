@@ -36,11 +36,11 @@ Check `\n[^\t]*[^\t \w]+`
 
 #### Period forms
 
-Transcripción   Forma	Total	–1200	1201–1250	1251–1300	1301–1350	1351–1400	1401–1450	1451–1500	1501–1550	1551–1600
+`Transcripción   Forma	Total	–1200	1201–1250	1251–1300	1301–1350	1351–1400	1401–1450	1451–1500	1501–1550	1551–1600`
 
-(\n[^\t]*\t[^\t]*\t)\d+\t(\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+)\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t to $1$2
+`(\n[^\t]*\t[^\t]*\t)\d+\t(\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+)\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t\d+\t` to `$1$2`
 
-Delete \n[^\t]*\t[^\t]*\t0\t0\t0\t0\t0\t0\t0\t0\t0
+Delete `\n[^\t]*\t[^\t]*\t0\t0\t0\t0\t0\t0\t0\t0\t0`
 
 #### Contains I/J/Y
 
