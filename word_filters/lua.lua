@@ -22,7 +22,9 @@ word_filters.patterns = {
 	["e(r|s)(a|e)(mos|n|s)?"] = "e[rcsz]+[ae]+[mncszo]*"
 }
 
-word_filters["class_labels"] = {
+word_filters["class_labels"] = {}
+
+word_filters["class_labels"]["ijy"] = {
 	["i-"] = {
 		["text"] = "Word-initial vowel /i/",
 		["index"] = 1,
@@ -99,7 +101,9 @@ word_filters["class_labels"] = {
 	}
 }
 
-word_filters.ijy_word_patterns = {
+word_filters["word_patterns"] = {}
+
+word_filters["word_patterns"]["ijy"] = {
 	["Aire(s)?"] = {
 		["Class"] = {"-.y-"},
 		["Pattern"] = "^h*a+" .. word_filters["patterns"]["i"] .. "r+e+" .. word_filters["patterns"]["s"] .. "*$"
