@@ -44,10 +44,8 @@ Delete `\n[^\t]*\t[^\t]*\t0\t0\t0\t0\t0\t0\t0\t0\t0`
 
 #### Contains I/J/Y
 
-Delete \n[^\tijy]*\t[^\t]*[\t\d]+
+Delete `\n[^\tijy]*\t[^\t]*[\t\d]+`
 
 ### Lua
 
-([^\t]*)\t([^\t]*)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)(\n)
-to
-\t{["Transcripción"] = "$1", ["Forma"] = "$2", ["Datos"] = {$3, $4, $5, $6, $7, $8, $9, $10, $11}},$12
+`([^\t]*)\t([^\t]*)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)\t(\d+)(\n)` to `\t{["Transcripción"] = "$1", ["Forma"] = "$2", ["Datos"] = {$3, $4, $5, $6, $7, $8, $9, $10, $11}},$12`

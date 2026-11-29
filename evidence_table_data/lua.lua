@@ -57,34 +57,37 @@ local function word_data(class, data)
 	return nil
 end
 
-local representative_words = {}
-for i, form in ipairs(ijy_corde_forms) do
-	for correspondencia, data in pairs(word_filters["word_patterns"]) do
-		if string.match(form["Transcripción"], data["Pattern"]) then
-			local classes = data["Class"]
-			local merged_data = {
-				["Transcripción"] = form["Transcripción"],
-				["Forma"] = form["Forma"],
-				["Datos"] = form["Datos"],
-				["Correspondencia"] = correspondencia
-			}
-			for j, class in ipairs(classes) do
-				local ds = word_data(class, merged_data)
-				if ds then
-					for k, d in ipairs(ds) do
-						table.insert(representative_words, d)
+function get_representative_words()
+	local representative_words = {}
+	for i, form in ipairs(ijy_corde_forms) do
+		for correspondencia, data in pairs(word_filters["ijy_word_patterns"]) do
+			if string.match(form["Transcripción"], data["Pattern"]) then
+				local classes = data["Class"]
+				local merged_data = {
+					["Transcripción"] = form["Transcripción"],
+					["Forma"] = form["Forma"],
+					["Datos"] = form["Datos"],
+					["Correspondencia"] = correspondencia
+				}
+				for j, class in ipairs(classes) do
+					local ds = word_data(class, merged_data)
+					if ds then
+						for k, d in ipairs(ds) do
+							table.insert(representative_words, d)
+						end
 					end
 				end
 			end
 		end
 	end
+	representative_words
 end
 
 function p.print_representative_words()
 	local printable_table = {
 		"Clase  Letra  Correspondencia  Transcripción  Forma  –1200  1201–1250  1251–1300  1301–1350  1351–1400  1401–1450  1451–1500  1501–1550  1551–1600" -- hardcoded
 	}
-	for i, data in ipairs(representative_words) do
+	for i, data in ipairs(get_representative_words()) do
 		table.insert(
 			printable_table,
 			table.concat(
@@ -103,31 +106,35 @@ function p.print_representative_words()
 	return table.concat(printable_table, "\n")
 end
 
-local letter_frequency_tables = {}
-for i, data in ipairs(representative_words) do
-	local class = data["Clase"]
-	local letter = data["Letra"]
-	letter_frequency_tables[class] = letter_frequency_tables[class] or {}
-	letter_frequency_tables[class][letter] = letter_frequency_tables[class][letter] or {}
-	table.insert(letter_frequency_tables[class][letter], data["Datos"])
-end
-local letter_frequencies = {}
-for class, cd in pairs(letter_frequency_tables) do
-	letter_frequencies[class] = {}
-	for letter, ld in pairs(cd) do
-		letter_frequencies[class][letter] = {0, 0, 0, 0, 0, 0, 0, 0, 0} -- hardcoded
-		for i, data in ipairs(ld) do
-			for j = 1, #data do
-				letter_frequencies[class][letter][j] = letter_frequencies[class][letter][j] + data[j]
+function get_letter_frequencies()
+	local letter_frequency_tables = {}
+	for i, data in ipairs(representative_words) do
+		local class = data["Clase"]
+		local letter = data["Letra"]
+		letter_frequency_tables[class] = letter_frequency_tables[class] or {}
+		letter_frequency_tables[class][letter] = letter_frequency_tables[class][letter] or {}
+		table.insert(letter_frequency_tables[class][letter], data["Datos"])
+	end
+	local letter_frequencies = {}
+	for class, cd in pairs(letter_frequency_tables) do
+		letter_frequencies[class] = {}
+		for letter, ld in pairs(cd) do
+			letter_frequencies[class][letter] = {0, 0, 0, 0, 0, 0, 0, 0, 0} -- hardcoded
+			for i, data in ipairs(ld) do
+				for j = 1, #data do
+					letter_frequencies[class][letter][j] = letter_frequencies[class][letter][j] + data[j]
+				end
 			end
 		end
 	end
+	return letter_frequencies
 end
 
 function p.print_letter_frequencies()
 	local printable_table = {
 		"Class  Letter  –1200  1201–1250  1251–1300  1301–1350  1351–1400  1401–1450  1451–1500  1501–1550  1551–1600" -- hardcoded
 	}
+	local letter_frequencies = get_letter_frequencies()
 	for class, class_data in pairs(word_filters["class_labels"]) do
 		local class_letter_data = {}
 		for i, letter in ipairs(class_data["letters"]) do

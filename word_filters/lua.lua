@@ -99,7 +99,7 @@ word_filters["class_labels"] = {
 	}
 }
 
-word_filters.word_patterns = {
+word_filters.ijy_word_patterns = {
 	["Aire(s)?"] = {
 		["Class"] = {"-.y-"},
 		["Pattern"] = "^h*a+" .. word_filters["patterns"]["i"] .. "r+e+" .. word_filters["patterns"]["s"] .. "*$"
