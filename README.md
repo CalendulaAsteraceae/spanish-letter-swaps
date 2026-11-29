@@ -18,6 +18,7 @@ evidence_table_data.print_letter_frequencies()
 Add transcription:
 
 ```
+\t[ ]+ to \t
 (\n)([^\t]*\t) to $1$2$2
 (\n[^\t]*)[áàäãâª] to $1a
 (\n[^\t]*)[éèëê] to $1e
