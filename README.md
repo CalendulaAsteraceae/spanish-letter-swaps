@@ -17,8 +17,8 @@ evidence_table_data.print_letter_frequencies()
 
 Add transcription:
 
+```
 (\n)([^\t]*\t) to $1$2$2
-
 (\n[^\t]*)[áàäãâª] to $1a
 (\n[^\t]*)[éèëê] to $1e
 (\n[^\t]*)[íìïî] to $1i
@@ -29,8 +29,9 @@ Add transcription:
 (\n[^\t]*)ý to $1y
 (\n[^\t]*)æ to $1ae
 (\n[^\t]*)\+ to $1
+```
 
-Check \n[^\t]*[^\t \w]+
+Check `\n[^\t]*[^\t \w]+`
 
 #### Period forms
 
