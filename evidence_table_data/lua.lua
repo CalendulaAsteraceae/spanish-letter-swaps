@@ -23,9 +23,9 @@ local function remove_duplicates(array)
 end
 
 -- uses hardcoded exceptions, should be reevaluated if more words are added
-local function word_data(class, data)
+local function word_data(swap_class, class, data)
 	local letra
-	local manual_matching_function = word_filters["class_labels"][class]["manual_word_match_patterns"][data["Correspondencia"]]
+	local manual_matching_function = word_filters["class_labels"][swap_class][class]["manual_word_match_patterns"][data["Correspondencia"]]
 	if type(manual_matching_function) == "table" then
 		letra = {}
 		for i, f in ipairs(manual_matching_function) do
@@ -34,7 +34,7 @@ local function word_data(class, data)
 	elseif manual_matching_function then
 		letra = string.match(data["Transcripción"], manual_matching_function)
 	else
-		letra = string.match(data["Transcripción"], word_filters["class_labels"][class]["word_match_patterns"])
+		letra = string.match(data["Transcripción"], word_filters["class_labels"][swap_class][class]["word_match_patterns"])
 	end
 	if type(letra) == "string" then
 		letra = {letra}
@@ -64,7 +64,7 @@ function get_representative_words(swap_class)
 	local corde_forms = require(corde_forms_lookup[swap_class])
 
 	for i, form in ipairs(corde_forms) do
-		for correspondencia, data in pairs(word_filters[swap_class .. "_word_patterns"]) do
+		for correspondencia, data in pairs(word_filters["word_patterns"][swap_class]) do
 			if string.match(form["Transcripción"], data["Pattern"]) then
 				local classes = data["Class"]
 				local merged_data = {
@@ -74,7 +74,7 @@ function get_representative_words(swap_class)
 					["Correspondencia"] = correspondencia
 				}
 				for j, class in ipairs(classes) do
-					local ds = word_data(class, merged_data)
+					local ds = word_data(swap_class, class, merged_data)
 					if ds then
 						for k, d in ipairs(ds) do
 							table.insert(representative_words, d)
@@ -96,7 +96,7 @@ function p.print_representative_words(swap_class)
 			printable_table,
 			table.concat(
 				{
-					word_filters["class_labels"][data["Clase"]]["text"],
+					word_filters["class_labels"][swap_class][data["Clase"]]["text"],
 					data["Letra"],
 					data["Correspondencia"],
 					data["Transcripción"],
@@ -139,7 +139,7 @@ function p.print_letter_frequencies(swap_class)
 		"Class  Letter  –1200  1201–1250  1251–1300  1301–1350  1351–1400  1401–1450  1451–1500  1501–1550  1551–1600" -- hardcoded
 	}
 	local letter_frequencies = get_letter_frequencies(swap_class)
-	for class, class_data in pairs(word_filters["class_labels"]) do
+	for class, class_data in pairs(word_filters["class_labels"][swap_class]) do
 		local class_letter_data = {}
 		for i, letter in ipairs(class_data["letters"]) do
 			table.insert(
